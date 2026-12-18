@@ -18,7 +18,7 @@
  * ============================================================
  */
 
-const ROWS_PER_PAGE = 10;
+const DEFAULT_ROWS_PER_PAGE = 10;
 
 const gateData = {
     // ===== GATE 1 =====
@@ -175,10 +175,95 @@ const gateData = {
         { nama: "Muhammad Fuad S.", jp: "" },
         { nama: "jafar Shodiq", jp: "" },
         { nama: "Endah tetrarini", jp: "" },
-
-
-
-
+        { nama: "Adi Nugroho", jp: "" },
+        { nama: "Ratna Sari Dewi", jp: "" },
+        { nama: "Kurniawan Putra", jp: "" },
+        { nama: "Fitria Handayani", jp: "" },
+        { nama: "Wahyu Setiawan", jp: "" },
+        { nama: "Indah Permatasari", jp: "" },
+        { nama: "Eko Prasetyo", jp: "" },
+        { nama: "Sri Wahyuni", jp: "" },
+        { nama: "Hendro Wijaya", jp: "" },
+        { nama: "Nurul Hidayah", jp: "" },
+        { nama: "Agus Salim", jp: "" },
+        { nama: "Yulia Rahmawati", jp: "" },
+        { nama: "Rian Hidayat", jp: "" },
+        { nama: "Kartika Puspita", jp: "" },
+        { nama: "Fajar Ramadhan", jp: "" },
+        { nama: "Lestari Wulandari", jp: "" },
+        { nama: "Teguh Santoso", jp: "" },
+        { nama: "Maya Anggraini", jp: "" },
+        { nama: "Irfan Hakim", jp: "" },
+        { nama: "Dian Novitasari", jp: "" },
+        { nama: "Bayu Saputra", jp: "" },
+        { nama: "Ani Suryani", jp: "" },
+        { nama: "Rizky Ramadhan", jp: "" },
+        { nama: "Melati Kusuma", jp: "" },
+        { nama: "Deni Kurniawan", jp: "" },
+        { nama: "Ayu Lestari", jp: "" },
+        { nama: "Arif Rahman", jp: "" },
+        { nama: "Rina Oktaviani", jp: "" },
+        { nama: "Yudi Hartono", jp: "" },
+        { nama: "Sari Puspitasari", jp: "" },
+        { nama: "Dimas Pratama", jp: "" },
+        { nama: "Novianti Rahayu", jp: "" },
+        { nama: "Yoga Mahendra", jp: "" },
+        { nama: "Siti Nurhaliza", jp: "" },
+        { nama: "Ilham Akbar", jp: "" },
+        { nama: "Tuti Alawiyah", jp: "" },
+        { nama: "Galih Permana", jp: "" },
+        { nama: "Dewi Kartini", jp: "" },
+        { nama: "Bagus Setiadi", jp: "" },
+        { nama: "Lina Marlina", jp: "" },
+        { nama: "Antonius Wibowo", jp: "" },
+        { nama: "Desi Ratnasari", jp: "" },
+        { nama: "Ferry Gunawan", jp: "" },
+        { nama: "Nina Herlina", jp: "" },
+        { nama: "Zulfikar Ali", jp: "" },
+        { nama: "Eka Putriani", jp: "" },
+        { nama: "Chandra Kusuma", jp: "" },
+        { nama: "Wulan Dari", jp: "" },
+        { nama: "Ridwan Kamiluddin", jp: "" },
+        { nama: "Nita Anggraeni", jp: "" },
+        { nama: "Reza Pahlevi", jp: "" },
+        { nama: "Yanti Susanti", jp: "" },
+        { nama: "Taufik Hidayatullah", jp: "" },
+        { nama: "Rini Astuti", jp: "" },
+        { nama: "Haryanto Saputro", jp: "" },
+        { nama: "Sinta Dewi", jp: "" },
+        { nama: "Farhan Maulana", jp: "" },
+        { nama: "Lia Amelia", jp: "" },
+        { nama: "Gunawan Wibisana", jp: "" },
+        { nama: "Mira Puspita", jp: "" },
+        { nama: "Bambang Sutrisno", jp: "" },
+        { nama: "Mega Utami", jp: "" },
+        { nama: "Aditya Nugraha", jp: "" },
+        { nama: "Vivi Oktavia", jp: "" },
+        { nama: "Syahrul Ramadhan", jp: "" },
+        { nama: "Fitriani Yusuf", jp: "" },
+        { nama: "Lukman Hakim", jp: "" },
+        { nama: "Erna Wati", jp: "" },
+        { nama: "Bagas Prakoso", jp: "" },
+        { nama: "Tari Kusumawati", jp: "" },
+        { nama: "Herman Susanto", jp: "" },
+        { nama: "Ratih Purwasih", jp: "" },
+        { nama: "Gilang Dirgantara", jp: "" },
+        { nama: "Nanda Pratiwi", jp: "" },
+        { nama: "Sapto Wibowo", jp: "" },
+        { nama: "Citra Kirana", jp: "" },
+        { nama: "Iwan Kurniawan", jp: "" },
+        { nama: "Hanna Pertiwi", jp: "" },
+        { nama: "Danang Triyanto", jp: "" },
+        { nama: "Vina Panduwinata", jp: "" },
+        { nama: "Ardiansyah Putra", jp: "" },
+        { nama: "Yuniarti Ningsih", jp: "" },
+        { nama: "Iqbal Fauzi", jp: "" },
+        { nama: "Rani Setiawati", jp: "" },
+        { nama: "Rudi Hartawan", jp: "" },
+        { nama: "Shinta Maharani", jp: "" },
+        { nama: "Fikri Alamsyah", jp: "" },
+        { nama: "Tia Mulyani", jp: "" },
+        { nama: "Haris Munandar", jp: "" },
     ],
 
     // ===== GATE 2 =====
@@ -220,55 +305,191 @@ const gateValue = {
     1: "(500.000)",
     2: "(2.000.000)",
     3: "(2.500.000)",
-}
+};
 
 let currentGate = 1;
 let currentPage = 1;
+let rowsPerPage = DEFAULT_ROWS_PER_PAGE;
 let searchQuery = '';
+let sortBy = 'queue'; // 'queue' | 'nama' | 'jp'
+let sortDir = 'asc';  // 'asc' | 'desc'
+
+function buildHighlightedNameNode(name, query) {
+    const fragment = document.createDocumentFragment();
+    const cleanName = String(name || '').trim();
+    if (!query) {
+        fragment.appendChild(document.createTextNode(cleanName));
+        return fragment;
+    }
+
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${escapedQuery})`, 'gi');
+    const parts = cleanName.split(regex);
+
+    parts.forEach((part, idx) => {
+        if (!part) return;
+        if (idx % 2 === 1) {
+            const mark = document.createElement('mark');
+            mark.textContent = part;
+            fragment.appendChild(mark);
+        } else {
+            fragment.appendChild(document.createTextNode(part));
+        }
+    });
+
+    return fragment;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.gate-tab');
     const tableBody = document.getElementById('gate-table-body');
+    const tableContainer = document.getElementById('gate-table-container');
     const tableTitle = document.getElementById('gate-table-title');
     const entryCount = document.getElementById('gate-entry-count');
     const emptyState = document.getElementById('gate-empty');
     const tableEl = document.querySelector('.table-responsive');
     const paginationEl = document.getElementById('gate-pagination');
+    const rangeInfoEl = document.getElementById('gate-range-info');
     const pageNumbers = document.getElementById('page-numbers');
+    const firstBtn = document.getElementById('page-first');
     const prevBtn = document.getElementById('page-prev');
     const nextBtn = document.getElementById('page-next');
+    const lastBtn = document.getElementById('page-last');
     const searchInput = document.getElementById('gate-search');
+    const searchClearBtn = document.getElementById('gate-search-clear');
+    const sortBySelect = document.getElementById('gate-sort-by');
+    const sortDirBtn = document.getElementById('gate-sort-dir');
+    const sortHeaderBtns = document.querySelectorAll('.th-sort-btn');
+    const pageSizeSelect = document.getElementById('gate-page-size');
     const gatePanel = document.querySelector('.gate-panel');
 
     if (!tableBody || !tabs.length) return;
 
-    // Filter data by search query
+    // Populate tab entry counts from gateData
+    document.querySelectorAll('[data-gate-count]').forEach(badge => {
+        const gId = parseInt(badge.getAttribute('data-gate-count'), 10);
+        badge.textContent = (gateData[gId] || []).length;
+    });
+
+    // Read initial gate from URL query parameter (?gate=1/2/3)
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramGate = parseInt(urlParams.get('gate'), 10);
+    if (gateData[paramGate]) {
+        currentGate = paramGate;
+    }
+
+    function syncActiveGateUI() {
+        tabs.forEach(t => {
+            const isActive = parseInt(t.getAttribute('data-gate'), 10) === currentGate;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        if (gatePanel) {
+            gatePanel.setAttribute('data-gate', currentGate);
+        }
+    }
+
+    function scrollTableIntoViewIfNeeded() {
+        if (!tableContainer) return;
+        const rect = tableContainer.getBoundingClientRect();
+        if (rect.top < 84) {
+            tableContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Preserve original queue number before filtering, then apply sort
     function getFilteredData() {
-        const data = gateData[currentGate] || [];
-        if (!searchQuery) return data;
-        return data.filter(entry =>
-            entry.nama.toLowerCase().includes(searchQuery.toLowerCase())
-        );
+        const raw = gateData[currentGate] || [];
+        const indexed = raw.map((entry, idx) => ({
+            nama: String(entry.nama || '').trim(),
+            jp: String(entry.jp || '').trim(),
+            queueNo: idx + 1,
+        }));
+
+        const filtered = searchQuery
+            ? indexed.filter(entry => entry.nama.toLowerCase().includes(searchQuery.toLowerCase()))
+            : indexed;
+
+        const dir = sortDir === 'desc' ? -1 : 1;
+
+        return [...filtered].sort((a, b) => {
+            if (sortBy === 'nama') {
+                const cmp = a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' });
+                return cmp !== 0 ? cmp * dir : a.queueNo - b.queueNo;
+            }
+
+            if (sortBy === 'jp') {
+                const numA = a.jp !== '' && !Number.isNaN(Number(a.jp)) ? Number(a.jp) : null;
+                const numB = b.jp !== '' && !Number.isNaN(Number(b.jp)) ? Number(b.jp) : null;
+
+                // Keep entries without JP at the bottom regardless of asc/desc
+                if (numA !== null && numB === null) return -1;
+                if (numA === null && numB !== null) return 1;
+                if (numA === null && numB === null) return a.queueNo - b.queueNo;
+
+                if (numA !== numB) return (numA - numB) * dir;
+                return a.queueNo - b.queueNo;
+            }
+
+            return (a.queueNo - b.queueNo) * dir;
+        });
+    }
+
+    function syncSortUI() {
+        if (sortBySelect) {
+            sortBySelect.value = sortBy;
+        }
+
+        if (sortDirBtn) {
+            sortDirBtn.setAttribute('data-dir', sortDir);
+            const icon = sortDirBtn.querySelector('i');
+            const label = sortDirBtn.querySelector('span');
+            if (icon) {
+                icon.className = sortDir === 'asc' ? 'ri-sort-asc' : 'ri-sort-desc';
+            }
+            if (label) {
+                if (sortBy === 'nama') {
+                    label.textContent = sortDir === 'asc' ? 'A → Z' : 'Z → A';
+                } else if (sortBy === 'jp') {
+                    label.textContent = sortDir === 'asc' ? 'Terkecil' : 'Tertinggi';
+                } else {
+                    label.textContent = sortDir === 'asc' ? '1 → Akhir' : 'Akhir → 1';
+                }
+            }
+        }
+
+        sortHeaderBtns.forEach(btn => {
+            const key = btn.getAttribute('data-sort');
+            const isActive = key === sortBy;
+            btn.classList.toggle('active', isActive);
+            const icon = btn.querySelector('.th-sort-icon');
+            if (icon) {
+                if (!isActive) {
+                    icon.className = 'ri-arrow-up-down-line th-sort-icon';
+                } else {
+                    icon.className = sortDir === 'asc'
+                        ? 'ri-arrow-up-line th-sort-icon'
+                        : 'ri-arrow-down-line th-sort-icon';
+                }
+            }
+        });
     }
 
     // Render the table for the current gate, page, and search
     function render() {
         const allData = getFilteredData();
-        const totalPages = Math.max(1, Math.ceil(allData.length / ROWS_PER_PAGE));
+        const totalPages = Math.max(1, Math.ceil(allData.length / rowsPerPage));
 
-        // Clamp currentPage
         if (currentPage > totalPages) currentPage = totalPages;
         if (currentPage < 1) currentPage = 1;
 
-        const startIdx = (currentPage - 1) * ROWS_PER_PAGE;
-        const pageData = allData.slice(startIdx, startIdx + ROWS_PER_PAGE);
+        const startIdx = (currentPage - 1) * rowsPerPage;
+        const pageData = allData.slice(startIdx, startIdx + rowsPerPage);
 
         // Update title
         if (tableTitle) {
             tableTitle.innerHTML = `<i class="${gateIcons[currentGate]}"></i> Gate ${currentGate} ${gateValue[currentGate]}`;
         }
-
-
 
         // Update entry count (show filtered vs total)
         if (entryCount) {
@@ -277,6 +498,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 entryCount.textContent = `${allData.length} dari ${totalRaw} Entri`;
             } else {
                 entryCount.textContent = `${allData.length} Entri`;
+            }
+        }
+
+        // Update range summary
+        if (rangeInfoEl) {
+            if (allData.length === 0) {
+                rangeInfoEl.textContent = '';
+            } else {
+                const from = startIdx + 1;
+                const to = Math.min(startIdx + pageData.length, allData.length);
+                rangeInfoEl.textContent = `Menampilkan ${from}–${to} dari ${allData.length} peserta`;
             }
         }
 
@@ -298,28 +530,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tableEl) tableEl.style.display = 'block';
         if (emptyState) emptyState.style.display = 'none';
 
-        // Populate rows with original index number
+        // Populate rows preserving original queueNo
         pageData.forEach((entry, index) => {
-            const globalIndex = startIdx + index + 1;
             const row = document.createElement('tr');
 
-            // Highlight search match
-            let displayName = entry.nama;
-            if (searchQuery) {
-                const regex = new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-                displayName = entry.nama.replace(regex, '<mark>$1</mark>');
-            }
+            const noCell = document.createElement('td');
+            noCell.className = 'cell-no';
+            noCell.textContent = entry.queueNo;
 
-            row.innerHTML = `
-                <td class="cell-no">${globalIndex}</td>
-                <td class="cell-nama">${displayName}</td>
-                <td class="cell-jp">${entry.jp}</td>
-            `;
-            row.style.animationDelay = `${index * 0.04}s`;
+            const nameCell = document.createElement('td');
+            nameCell.className = 'cell-nama';
+            nameCell.appendChild(buildHighlightedNameNode(entry.nama, searchQuery));
+
+            const jpCell = document.createElement('td');
+            jpCell.className = 'cell-jp';
+            const jpBadge = document.createElement('span');
+            if (entry.jp) {
+                jpBadge.className = 'jp-badge';
+                jpBadge.textContent = entry.jp;
+            } else {
+                jpBadge.className = 'jp-empty';
+                jpBadge.textContent = '–';
+            }
+            jpCell.appendChild(jpBadge);
+
+            row.appendChild(noCell);
+            row.appendChild(nameCell);
+            row.appendChild(jpCell);
+            row.style.animationDelay = `${Math.min(index, 12) * 0.03}s`;
             tableBody.appendChild(row);
         });
 
-        // Render pagination
         renderPagination(totalPages);
     }
 
@@ -328,14 +569,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!paginationEl || !pageNumbers) return;
 
         if (totalPages <= 1) {
-            paginationEl.style.display = 'none';
+            paginationEl.style.display = rangeInfoEl && rangeInfoEl.textContent ? 'flex' : 'none';
+            pageNumbers.innerHTML = '';
+            const controls = paginationEl.querySelector('.gate-pagination-controls');
+            if (controls) controls.style.display = 'none';
             return;
         }
 
         paginationEl.style.display = 'flex';
+        const controls = paginationEl.querySelector('.gate-pagination-controls');
+        if (controls) controls.style.display = 'flex';
         pageNumbers.innerHTML = '';
 
-        // Determine visible page range (max 5 buttons)
         let startPage = Math.max(1, currentPage - 2);
         let endPage = Math.min(totalPages, startPage + 4);
         if (endPage - startPage < 4) {
@@ -344,63 +589,140 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (let i = startPage; i <= endPage; i++) {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = `page-num${i === currentPage ? ' active' : ''}`;
             btn.textContent = i;
+            btn.setAttribute('aria-label', `Halaman ${i}`);
+            if (i === currentPage) btn.setAttribute('aria-current', 'page');
             btn.addEventListener('click', () => {
                 currentPage = i;
                 render();
+                scrollTableIntoViewIfNeeded();
             });
             pageNumbers.appendChild(btn);
         }
 
-        // Prev/Next state
-        prevBtn.disabled = currentPage <= 1;
-        nextBtn.disabled = currentPage >= totalPages;
+        if (firstBtn) firstBtn.disabled = currentPage <= 1;
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+        if (lastBtn) lastBtn.disabled = currentPage >= totalPages;
     }
 
     // Event: Tab click
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            currentGate = parseInt(tab.getAttribute('data-gate'));
+            currentGate = parseInt(tab.getAttribute('data-gate'), 10);
             currentPage = 1;
+            syncActiveGateUI();
 
-            // Update panel theme
-            if (gatePanel) {
-                gatePanel.setAttribute('data-gate', currentGate);
-            }
+            try {
+                const nextUrl = new URL(window.location.href);
+                nextUrl.searchParams.set('gate', String(currentGate));
+                window.history.replaceState({}, '', nextUrl);
+            } catch (e) { /* ignore on file:// if unsupported */ }
 
             render();
         });
     });
 
-    // Event: Prev/Next
+    // Event: First / Prev / Next / Last
+    if (firstBtn) {
+        firstBtn.addEventListener('click', () => {
+            if (currentPage > 1) { currentPage = 1; render(); scrollTableIntoViewIfNeeded(); }
+        });
+    }
     if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-            if (currentPage > 1) { currentPage--; render(); }
+            if (currentPage > 1) { currentPage--; render(); scrollTableIntoViewIfNeeded(); }
         });
     }
     if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-            const totalPages = Math.ceil(getFilteredData().length / ROWS_PER_PAGE);
-            if (currentPage < totalPages) { currentPage++; render(); }
+            const totalPages = Math.ceil(getFilteredData().length / rowsPerPage);
+            if (currentPage < totalPages) { currentPage++; render(); scrollTableIntoViewIfNeeded(); }
+        });
+    }
+    if (lastBtn) {
+        lastBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(getFilteredData().length / rowsPerPage);
+            if (currentPage < totalPages) { currentPage = totalPages; render(); scrollTableIntoViewIfNeeded(); }
         });
     }
 
-    // Event: Search (debounced)
+    // Event: Sort By & Direction Toggle
+    if (sortBySelect) {
+        sortBySelect.addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            sortDir = sortBy === 'jp' ? 'desc' : 'asc';
+            currentPage = 1;
+            syncSortUI();
+            render();
+        });
+    }
+
+    if (sortDirBtn) {
+        sortDirBtn.addEventListener('click', () => {
+            sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            currentPage = 1;
+            syncSortUI();
+            render();
+        });
+    }
+
+    sortHeaderBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-sort');
+            if (sortBy === key) {
+                sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortBy = key;
+                sortDir = sortBy === 'jp' ? 'desc' : 'asc';
+            }
+            currentPage = 1;
+            syncSortUI();
+            render();
+        });
+    });
+
+    // Event: Rows per page
+    if (pageSizeSelect) {
+        pageSizeSelect.addEventListener('change', (e) => {
+            rowsPerPage = parseInt(e.target.value, 10) || DEFAULT_ROWS_PER_PAGE;
+            currentPage = 1;
+            render();
+        });
+    }
+
+    // Event: Search (debounced) + Clear button
     let searchTimeout;
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
+            const rawVal = e.target.value;
+            if (searchClearBtn) {
+                searchClearBtn.hidden = rawVal.length === 0;
+            }
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
-                searchQuery = e.target.value.trim();
+                searchQuery = rawVal.trim();
                 currentPage = 1;
                 render();
-            }, 250);
+            }, 200);
         });
     }
 
-    // Initial render
+    if (searchClearBtn && searchInput) {
+        searchClearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchClearBtn.hidden = true;
+            searchQuery = '';
+            currentPage = 1;
+            render();
+            searchInput.focus();
+        });
+    }
+
+    // Sync initial tab UI, sort UI & render
+    syncActiveGateUI();
+    syncSortUI();
     render();
 });

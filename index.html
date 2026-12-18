@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Edu - Home | Bimbingan Belajar & Konsultasi Pendidikan Anak No. 1</title>
+    <link rel="icon" type="image/x-icon" href="./res/SmartEdu ICO.ico">
     <meta name="description"
         content="SmartEdu Dr. Hendrik: Program pendidikan terbukti mengubah pola pikir anak malas menjadi rajin dan ahli matematika dengan cepat melalui metode out-of-the-box.">
     <meta name="keywords"
@@ -49,11 +50,12 @@
                 </nav>
 
                 <div class="header-buttons">
-                    <button class="btn btn-primary">Log In</button>
-                    <button class="btn btn-secondary">Daftar</button>
+                    <button type="button" class="btn btn-primary" data-action="login-modal">Log In</button>
+                    <a href="https://wa.me/6281572199592?text=Halo%20SmartEdu%2C%20saya%20ingin%20mendaftar%20program%20belajar."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Daftar</a>
                 </div>
 
-                <button class="mobile-menu-btn" id="mobile-menu-button">
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-button" aria-label="Buka menu navigasi">
                     <i class="ri-menu-line"></i>
                 </button>
             </div>
@@ -64,7 +66,7 @@
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">
-            <div class="hero-content animate-on-scroll">
+            <div class="hero-content">
                 <div class="hero-mobile-banner">
                     <img src="./res/bannerdr2.jpeg.png" alt="Dr. Hendrik Founder SmartEdu">
                     <div class="hero-mobile-text-overlay">
@@ -72,31 +74,45 @@
                             <span class="smart-part">Smart</span>
                             <span class="edu-part">Edu</span>
                         </div>
-                        <h2 class="hero-subtitle">Ubah cara berfikirmu mulai dari hari ini</h2>
+                        <p class="hero-mobile-tagline">Ubah cara berpikirmu mulai dari hari ini</p>
                     </div>
                 </div>
 
-                <!-- Desktop visible version (hidden on mobile via CSS) -->
+                <!-- Desktop Brand Header -->
                 <div class="hero-desktop-content">
+                    <span class="hero-badge">
+                        <i class="ri-award-line"></i> Bimbingan Belajar &amp; Konsultasi Anak No. 1 di Indonesia
+                    </span>
                     <div class="smart-edu-logo">
                         <span class="smart-part">Smart</span>
                         <span class="edu-part">Edu</span>
                     </div>
-                    <h2 class="hero-subtitle">Ubah cara berfikirmu mulai dari hari ini</h2>
                 </div>
-                <p class="hero-description">"Udah ga zaman pepatah biar lambat asal selamat,
-                    <br> <br>
-                    sudah tahun 2026, persaingan sangat ketat,
-                    ketekunan, kreatifitas, belajar secara efektif dan efisien
-                    ​adalah kunci
-                    <br><br>
-                    Saatnya generasi baru bergerak cepat DAN SELAMAT,
-                    SUKSES DAN HASIL TERUKUR
-                    Perkembangan dunia sangatlah cepat,
-                    ​Jadilah generasi baru yang lebih baik dari generasi sebelumnya "
-                </p>
-                <a href="product.html" class="btn btn-secondary btn-lg">Jelajahi Product <i class="ri-arrow-right-line"
-                        style="margin-left: 8px;"></i></a>
+
+                <h1 class="hero-title">Ubah Cara Berpikirmu Mulai dari Hari Ini</h1>
+
+                <blockquote class="hero-quote">
+                    <p>"Udah ga zaman pepatah biar lambat asal selamat. Sudah tahun 2026, persaingan sangat ketat —
+                        ketekunan, kreativitas, serta belajar secara efektif dan efisien adalah kunci."</p>
+                    <p>"Saatnya generasi baru bergerak cepat <strong>dan selamat</strong>, sukses dengan hasil terukur.
+                        Jadilah generasi baru yang lebih baik dari generasi sebelumnya."</p>
+                </blockquote>
+
+                <div class="hero-highlights">
+                    <span class="hero-highlight-item"><i class="ri-group-line"></i> 80.000+ Peserta Seminar</span>
+                    <span class="hero-highlight-item"><i class="ri-star-smile-line"></i>Ulasan Terbukti</span>
+                    <span class="hero-highlight-item"><i class="ri-time-line"></i> Konsultasi</span>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="product.html" class="btn btn-secondary btn-lg">
+                        Jelajahi Product <i class="ri-arrow-right-line"></i>
+                    </a>
+                    <a href="https://wa.me/6281572199592?text=Halo%20SmartEdu%2C%20saya%20ingin%20konsultasi%20gratis%20mengenai%20program%20belajar%20anak."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-hero-outline btn-lg">
+                        <i class="ri-whatsapp-line"></i> Konsultasi Gratis
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -137,64 +153,82 @@
     <!-- Key Benefits Section -->
     <section class="section benefits-section">
         <div class="container">
-            <h2 class="section-title animate-on-scroll">BIMBINGAN BELAJAR DAN KONSULTASI PENDIDIKAN ANAK NO 1 DI
-                INDONESIA</h2>
+            <h2 class="section-title animate-on-scroll">Bimbingan Belajar &amp; Konsultasi Pendidikan Anak No. 1 di
+                Indonesia</h2>
+            <p class="section-subtitle animate-on-scroll">Tiga pilar utama transformasi belajar siswa bersama metode
+                teruji SmartEdu Dr. Hendrik.</p>
 
+            <!-- 3 Pilar Utama Bergambar -->
             <div class="grid grid-cols-1 grid-cols-md-3">
                 <!-- Point 1 -->
                 <div class="card benefit-card animate-on-scroll">
-                    <img src="./res/SEA.jpg" alt="Konsultasi Anak Gratis" class="benefit-img">
+                    <div class="benefit-img-wrap benefit-img-logo">
+                        <img src="./res/SEA.jpg" alt="Konsultasi Anak Gratis" class="benefit-img">
+                    </div>
                     <div class="card-body">
-                        <h3 class="benefit-title">1. Atasi anak malas belajar jadi rajin dalam 1 hari</h3>
-                        <p class="benefit-description">Termasuk anak kecanduan game: BUKA KONSULTASI ANAK GRATIS, bagi
-                            bapak ibu yang ingin membuktikan perubahan kemampuan belajar anaknya HANYA dalam 1 jam.</p>
+                        <span class="benefit-step">Pilar 01</span>
+                        <h3 class="benefit-title">Atasi anak malas belajar jadi rajin dalam 1 hari</h3>
+                        <p class="benefit-description">Termasuk anak kecanduan game: buka konsultasi anak gratis bagi
+                            bapak dan ibu yang ingin membuktikan perubahan kemampuan belajar anaknya hanya dalam 1 jam.</p>
                     </div>
                 </div>
                 <!-- Point 2 -->
                 <div class="card benefit-card animate-on-scroll">
-                    <img src="./res/SElogo.jpg" alt="Berhitung Cepat" class="benefit-img">
+                    <div class="benefit-img-wrap benefit-img-logo">
+                        <img src="./res/SElogo.jpg" alt="Berhitung Cepat" class="benefit-img">
+                    </div>
                     <div class="card-body">
-                        <h3 class="benefit-title">2. Kuasai perkalian & pembagian dalam 1 hari</h3>
+                        <span class="benefit-step">Pilar 02</span>
+                        <h3 class="benefit-title">Kuasai perkalian &amp; pembagian dalam 1 hari</h3>
                         <p class="benefit-description">Belajar skill berhitung cepat, penjumlahan jutaan cepat,
-                            perkalian ribuan cepat, hingga skill berhitung soal soal sulit matematika diluar kepala
-                            seperti pecahan, akar pangkat 3, perbandingan, gradien dan garis, baris aritmatika, dll.</p>
+                            perkalian ribuan cepat, hingga menyelesaikan soal sulit seperti pecahan, akar pangkat 3,
+                            perbandingan, gradien, dan baris aritmatika di luar kepala.</p>
                     </div>
                 </div>
                 <!-- Point 3 -->
                 <div class="card benefit-card animate-on-scroll">
-                    <img src="./res/bannerOwner2.jpeg" alt="Kuasai Tiap Bab" class="benefit-img">
+                    <div class="benefit-img-wrap">
+                        <img src="./res/bannerOwner2.jpeg" alt="Kuasai Tiap Bab" class="benefit-img benefit-img-portrait">
+                    </div>
                     <div class="card-body">
-                        <h3 class="benefit-title">3. Kuasai setiap BaB matematika dalam hitungan menit</h3>
-                        <p class="benefit-description">Contoh belajar operasi bilangan bulat dalam 2 menit langsung
-                            BISA, operasi penjumlahan, pengurangan, perkalian, dan pembagian desimal dikuasai dalam
-                            10-15 menit, kuasai akar pangkat 3 hanya dalam 3 menit DAN BANYAK MATERI LAINNYA. Buktikan
-                            hasilnya dengan test langsung.</p>
+                        <span class="benefit-step">Pilar 03</span>
+                        <h3 class="benefit-title">Kuasai setiap bab matematika dalam hitungan menit</h3>
+                        <p class="benefit-description">Operasi bilangan bulat dalam 2 menit langsung bisa, operasi
+                            desimal dikuasai dalam 10–15 menit, akar pangkat 3 dalam 3 menit, dan banyak materi lainnya.
+                            Buktikan hasilnya dengan tes langsung.</p>
                     </div>
                 </div>
+            </div>
 
-                <div class="card course-card animate-on-scroll" style="transition-delay: 0.1s;">
+            <!-- 6 Keunggulan Pendukung (Grid 3x2 Simetris) -->
+            <div class="benefits-extra-header animate-on-scroll">
+                <h3 class="benefits-extra-title">Keunggulan Program &amp; Pencapaian Terbukti</h3>
+            </div>
+
+            <div class="grid grid-cols-1 grid-cols-sm-2 grid-cols-md-3 benefits-extra-grid">
+                <div class="card course-card animate-on-scroll">
                     <div class="card-body">
                         <div class="course-icon course-icon-secondary">
                             <i class="ri-group-line"></i>
                         </div>
-                        <h3 class="course-title">Jangkauan Luas & Terpercaya</h3>
-                        <p class="course-description">Seminar pelatihan dasar Smartedu telah sukses diikuti oleh lebih
+                        <h3 class="course-title">Jangkauan Luas &amp; Terpercaya</h3>
+                        <p class="course-description">Seminar pelatihan dasar SmartEdu telah sukses diikuti oleh lebih
                             dari 80.000 peserta di seluruh Indonesia dalam kurun waktu 2 tahun terakhir.</p>
                     </div>
                 </div>
 
-                <div class="card course-card animate-on-scroll" style="transition-delay: 0.2s;">
+                <div class="card course-card animate-on-scroll">
                     <div class="card-body">
                         <div class="course-icon course-icon-primary">
                             <i class="ri-translate-2"></i>
                         </div>
                         <h3 class="course-title">Mastery Bahasa Inggris Instan</h3>
                         <p class="course-description">Metode revolusioner yang memungkinkan penguasaan 16 Tenses hanya
-                            dalam 1-2 hari serta kemampuan percakapan aktif secara cepat dan efektif.</p>
+                            dalam 1–2 hari serta kemampuan percakapan aktif secara cepat dan efektif.</p>
                     </div>
                 </div>
 
-                <div class="card course-card animate-on-scroll" style="transition-delay: 0.3s;">
+                <div class="card course-card animate-on-scroll">
                     <div class="card-body">
                         <div class="course-icon course-icon-secondary">
                             <i class="ri-brain-line"></i>
@@ -205,241 +239,269 @@
                     </div>
                 </div>
 
-                <div class="card course-card animate-on-scroll" style="grid-column: span 1; transition-delay: 0.4s;">
+                <div class="card course-card animate-on-scroll">
                     <div class="card-body">
                         <div class="course-icon course-icon-primary">
                             <i class="ri-medal-line"></i>
                         </div>
-                        <h3 class="course-title">Hasil Nyata & Teruji (Trial Tersedia)</h3>
-                        <p class="course-description">Kami memberikan bukti, bukan sekadar janji. Buktikan
-                            efektivitasnya melalui Konsultasi Gratis dan kelas Trial. Alumnus kami sukses menembus
-                            institusi favorit seperti SMA 3 Bandung, ITB, Kedokteran UNPAD, STAN, dan lainnya.</p>
+                        <h3 class="course-title">Hasil Nyata &amp; Teruji</h3>
+                        <p class="course-description">Kami memberikan bukti melalui Konsultasi Gratis dan kelas Trial.
+                            Alumnus kami sukses menembus SMA 3 Bandung, ITB, Kedokteran UNPAD, STAN, dan lainnya.</p>
                     </div>
                 </div>
 
-                <div class="card course-card animate-on-scroll" style="transition-delay: 0.5s;">
+                <div class="card course-card animate-on-scroll">
                     <div class="card-body">
                         <div class="course-icon course-icon-secondary">
+                            <i class="ri-lightbulb-flash-line"></i>
+                        </div>
+                        <h3 class="course-title">Metode Out-of-the-Box</h3>
+                        <p class="course-description">Pendekatan visualisasi nyata rancangan Dr. Hendrik yang
+                            menyederhanakan konsep sulit menjadi mudah dicerna untuk jenjang SD, SMP, hingga SMA.</p>
+                    </div>
+                </div>
+
+                <div class="card course-card animate-on-scroll">
+                    <div class="card-body">
+                        <div class="course-icon course-icon-primary">
                             <i class="ri-money-dollar-circle-line"></i>
                         </div>
                         <h3 class="course-title">Investasi Pendidikan Terbaik</h3>
                         <p class="course-description">Dapatkan kualitas bimbingan belajar premium dengan biaya paling
-                            terjangkau</p>
+                            terjangkau bagi keluarga di seluruh Indonesia.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="background-color: var(--gray-50); border-radius: 40px; margin: 40px 0;">
-        <div class="container text-center">
-            <div class="animate-on-scroll">
-                <h2 class="section-title">Eksplorasi Program & Hasil Nyata</h2>
-                <p class="section-subtitle" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+    <section class="section explore-section">
+        <div class="container">
+            <div class="explore-card text-center animate-on-scroll">
+                <h2 class="section-title">Eksplorasi Program &amp; Hasil Nyata</h2>
+                <p class="section-subtitle explore-subtitle">
                     Ingin melihat langsung bagaimana suasana kelas, materi eksklusif, serta testimoni dari siswa dan
                     orang tua yang telah bertransformasi bersama kami?
                 </p>
 
-                <div style="margin: 30px 0;">
-                    <p style="font-size: 1.1rem; color: var(--gray-700); margin-bottom: 20px; font-weight: 500;">
-                        <i class="ri-youtube-fill"
-                            style="color: #ff0000; vertical-align: middle; font-size: 1.5rem;"></i>
-                        Kunjungi kanal YouTube resmi kami melalui tautan di bagian bawah halaman ini.
-                    </p>
-                    <div
-                        style="background: white; padding: 30px; border-radius: 20px; box-shadow: var(--shadow-md); border-left: 5px solid var(--primary-color);">
-                        <p style="font-style: italic; font-size: 1.15rem; color: var(--gray-800); line-height: 1.6;">
-                            "Bersama Smartedu, semua bab matematika menjadi super mudah. Kami membuka lebar peluang bagi
-                            setiap siswa untuk meraih prestasi akademik gemilang dan masa depan yang cerah."
-                        </p>
-                    </div>
+                <blockquote class="explore-quote">
+                    "Bersama SmartEdu, semua bab matematika menjadi super mudah. Kami membuka lebar peluang bagi
+                    setiap siswa untuk meraih prestasi akademik gemilang dan masa depan yang cerah."
+                </blockquote>
+
+                <div class="explore-actions">
+                    <a href="https://www.youtube.com/channel/UCjDw6ndA9joTXeENosOe-gA" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-youtube btn-lg">
+                        <i class="ri-youtube-fill"></i> Kunjungi YouTube Resmi SmartEdu
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section news-section" style="padding: 80px 0; background: #fff;">
+    <section class="section news-section">
         <div class="container">
-            <div class="text-center mb-10 animate-on-scroll">
-                <span class="badge"
-                    style="background: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Update
-                    Terbaru</span>
-                <h2 class="section-title" style="margin-top: 15px;">Smart Edu News</h2>
-                <p class="section-subtitle">Klik dan geser untuk melihat dokumentasi kegiatan kami.</p>
+            <div class="news-header animate-on-scroll">
+                <div class="news-header-text">
+                    <span class="news-badge">Update Terbaru</span>
+                    <h2 class="section-title news-title">Smart Edu News</h2>
+                    <p class="section-subtitle news-subtitle">Klik tombol panah atau geser untuk melihat dokumentasi
+                        kegiatan kami.</p>
+                </div>
+                <div class="news-nav-controls">
+                    <button type="button" class="news-nav-btn" id="news-prev" aria-label="Berita sebelumnya">
+                        <i class="ri-arrow-left-s-line"></i>
+                    </button>
+                    <button type="button" class="news-nav-btn" id="news-next" aria-label="Berita berikutnya">
+                        <i class="ri-arrow-right-s-line"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
         <div class="news-draggable-wrapper" id="news-slider">
             <div class="news-track">
                 <div class="news-card">
-                    <img src="./res/news1.jpg" alt="Kemitraan">
+                    <img src="./res/news1.jpg" alt="Promo SmartEdu" loading="lazy">
                     <div class="news-overlay"><span>Promo SmartEdu</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/news2.jpg" alt="Kemitraan">
-                    <div class="news-overlay"><span>Channel Youtube Resmi SmartEdu dr Hendrik</span></div>
+                    <img src="./res/news2.jpg" alt="Channel Youtube Resmi SmartEdu dr Hendrik" loading="lazy">
+                    <div class="news-overlay"><span>Channel YouTube Resmi SmartEdu dr. Hendrik</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (28).png" alt="Seminar Smart Edu">
+                    <img src="./res/newsResource/Screenshot (28).png" alt="Seminar Smart Edu" loading="lazy">
                     <div class="news-overlay"><span>Semakin banyak siswa dan orang tua mengikuti pelatihan
                             SmartEdu</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (27).png" alt="Kelas Belajar">
+                    <img src="./res/newsResource/Screenshot (27).png" alt="Kelas Belajar" loading="lazy">
                     <div class="news-overlay"><span>Pemberian Sertifikat Pelatihan 32 Jam Offline dan Online</span>
                     </div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (26).png" alt="Pelatihan Guru">
-                    <div class="news-overlay"><span>Smart edu Team tersebar di seluruh Indonesia</span></div>
+                    <img src="./res/newsResource/Screenshot (26).png" alt="Pelatihan Guru" loading="lazy">
+                    <div class="news-overlay"><span>SmartEdu Team tersebar di seluruh Indonesia</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (20).png" alt="Siswa Berprestasi">
-                    <div class="news-overlay"><span>SmartEdu level 1 Home Schooling ka seto TITAN Center
-                            Tanggerang</span></div>
+                    <img src="./res/newsResource/Screenshot (20).png" alt="Siswa Berprestasi" loading="lazy">
+                    <div class="news-overlay"><span>SmartEdu Level 1 Home Schooling Kak Seto TITAN Center
+                            Tangerang</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (29).png" alt="Kemitraan">
-                    <div class="news-overlay"><span>Buku SmartEdu Telah di gunakan oleh banyak siswa dan guru dari Aceh
-                            Hingga papua</span></div>
+                    <img src="./res/newsResource/Screenshot (29).png" alt="Buku SmartEdu" loading="lazy">
+                    <div class="news-overlay"><span>Buku SmartEdu telah digunakan siswa dan guru dari Aceh
+                            hingga Papua</span></div>
                 </div>
-
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (30).png" alt="Seminar Smart Edu">
-                    <div class="news-overlay"><span>Info Smartedu untuk seluruh orang tua dan anak-anak di
+                    <img src="./res/newsResource/Screenshot (30).png" alt="Info SmartEdu" loading="lazy">
+                    <div class="news-overlay"><span>Info SmartEdu untuk seluruh orang tua dan anak-anak di
                             Indonesia</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (14).png" alt="Kelas Belajar">
-                    <div class="news-overlay"><span>Seminar SmartEdu di berbagai sekolah di indonesia</span></div>
+                    <img src="./res/newsResource/Screenshot (14).png" alt="Seminar Sekolah" loading="lazy">
+                    <div class="news-overlay"><span>Seminar SmartEdu di berbagai sekolah di Indonesia</span></div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (15).png" alt="Pelatihan Guru">
-                    <div class="news-overlay"><span>Dokumentasi seminar SmartEdu di sekolah-sekolah indonesia</span>
+                    <img src="./res/newsResource/Screenshot (15).png" alt="Dokumentasi Seminar" loading="lazy">
+                    <div class="news-overlay"><span>Dokumentasi seminar SmartEdu di sekolah-sekolah Indonesia</span>
                     </div>
                 </div>
                 <div class="news-card">
-                    <img src="./res/newsResource/Screenshot (22).png" alt="Siswa Berprestasi">
-                    <div class="news-overlay"><span>berbagai Testimoni Pelatihan SmartEdu dr Hendrik</span></div>
+                    <img src="./res/newsResource/Screenshot (22).png" alt="Testimoni Pelatihan" loading="lazy">
+                    <div class="news-overlay"><span>Berbagai Testimoni Pelatihan SmartEdu dr. Hendrik</span></div>
                 </div>
-
             </div>
-        </div>
         </div>
     </section>
 
     <!-- Interactive Map Section -->
-    <section class="section map-section-wrapper" style="background-color: var(--gray-50); padding: 80px 0;">
+    <section class="section map-section-wrapper">
         <div class="container">
-            <div class="map-section animate-on-scroll" style="text-align: center;">
+            <div class="map-section animate-on-scroll">
                 <h2 class="section-title">Jangkauan <span class="text-primary">Pelatihan Kami</span></h2>
-                <p class="section-subtitle" style="margin-bottom: 50px;">SmartEdu telah hadir dan mentransformasi
+                <p class="section-subtitle map-subtitle">SmartEdu telah hadir dan mentransformasi
                     cara belajar di berbagai wilayah Indonesia.</p>
 
                 <div class="map-container">
-                    <img src="./res/Peta indo.png" alt="Peta Pelatihan SmartEdu" class="map-image">
+                    <img src="./res/Peta indo.png" alt="Peta Pelatihan SmartEdu" class="map-image" loading="lazy">
 
                     <!-- Map Points (Pings) -->
-                    <div class="map-point" style="top: 35%; left: 15%;" data-location="Sumatera"
-                        data-img="./res/newsResource/Screenshot (31).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Sumatera</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 35%; left: 15%;" data-location="Sumatera"
+                        data-img="./res/newsResource/Screenshot (31).png" aria-label="Dokumentasi pelatihan Sumatera">
+                        <span class="ping"></span>
+                        <span class="point-label">Sumatera</span>
+                    </button>
 
-                    <div class="map-point" style="top: 72%; left: 26%;" data-location="Jabodetabek"
-                        data-img="./res/newsResource/Screenshot (19).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Jabodetabek</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 72%; left: 26%;" data-location="Jabodetabek"
+                        data-img="./res/newsResource/Screenshot (19).png" aria-label="Dokumentasi pelatihan Jabodetabek">
+                        <span class="ping"></span>
+                        <span class="point-label">Jabodetabek</span>
+                    </button>
 
-                    <div class="map-point" style="top: 78%; left: 32%;" data-location="Jawa Barat"
-                        data-img="./res/newsResource/Screenshot (17).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Jawa Barat</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 78%; left: 32%;" data-location="Jawa Barat"
+                        data-img="./res/newsResource/Screenshot (17).png" aria-label="Dokumentasi pelatihan Jawa Barat">
+                        <span class="ping"></span>
+                        <span class="point-label">Jawa Barat</span>
+                    </button>
 
-                    <div class="map-point" style="top: 80%; left: 38%;" data-location="Jawa Tengah"
-                        data-img="./res/newsResource/Screenshot (17).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Jawa Tengah</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 80%; left: 38%;" data-location="Jawa Tengah"
+                        data-img="./res/newsResource/Screenshot (17).png" aria-label="Dokumentasi pelatihan Jawa Tengah">
+                        <span class="ping"></span>
+                        <span class="point-label">Jawa Tengah</span>
+                    </button>
 
-                    <div class="map-point" style="top: 82%; left: 45%;" data-location="Jawa Timur"
-                        data-img="./res/newsResource/Screenshot (17).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Jawa Timur</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 82%; left: 45%;" data-location="Jawa Timur"
+                        data-img="./res/newsResource/Screenshot (17).png" aria-label="Dokumentasi pelatihan Jawa Timur">
+                        <span class="ping"></span>
+                        <span class="point-label">Jawa Timur</span>
+                    </button>
 
-                    <div class="map-point" style="top: 42%; left: 42%;" data-location="Kalimantan"
-                        data-img="./res/newsResource/Screenshot (18).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Kalimantan</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 42%; left: 42%;" data-location="Kalimantan"
+                        data-img="./res/newsResource/Screenshot (18).png" aria-label="Dokumentasi pelatihan Kalimantan">
+                        <span class="ping"></span>
+                        <span class="point-label">Kalimantan</span>
+                    </button>
 
-                    <div class="map-point" style="top: 52%; left: 62%;" data-location="Sulawesi"
-                        data-img="./res/newsResource/Screenshot (16).png">
-                        <div class="ping"></div>
-                        <div class="point-label">Sulawesi</div>
-                    </div>
+                    <button type="button" class="map-point" style="top: 52%; left: 62%;" data-location="Sulawesi"
+                        data-img="./res/newsResource/Screenshot (16).png" aria-label="Dokumentasi pelatihan Sulawesi">
+                        <span class="ping"></span>
+                        <span class="point-label">Sulawesi</span>
+                    </button>
                 </div>
 
-                <p style="margin-top: 30px; font-style: italic; color: var(--gray-500);">*Klik pada titik lokasi
-                    untuk melihat dokumentasi pelatihan</p>
+                <!-- Mobile-friendly Region Selector Chips -->
+                <div class="map-region-chips" aria-label="Pilih wilayah pelatihan">
+                    <button type="button" class="map-chip" data-location="Sumatera"
+                        data-img="./res/newsResource/Screenshot (31).png"><i class="ri-map-pin-2-line"></i> Sumatera</button>
+                    <button type="button" class="map-chip" data-location="Jabodetabek"
+                        data-img="./res/newsResource/Screenshot (19).png"><i class="ri-map-pin-2-line"></i> Jabodetabek</button>
+                    <button type="button" class="map-chip" data-location="Jawa Barat"
+                        data-img="./res/newsResource/Screenshot (17).png"><i class="ri-map-pin-2-line"></i> Jawa Barat</button>
+                    <button type="button" class="map-chip" data-location="Jawa Tengah"
+                        data-img="./res/newsResource/Screenshot (17).png"><i class="ri-map-pin-2-line"></i> Jawa Tengah</button>
+                    <button type="button" class="map-chip" data-location="Jawa Timur"
+                        data-img="./res/newsResource/Screenshot (17).png"><i class="ri-map-pin-2-line"></i> Jawa Timur</button>
+                    <button type="button" class="map-chip" data-location="Kalimantan"
+                        data-img="./res/newsResource/Screenshot (18).png"><i class="ri-map-pin-2-line"></i> Kalimantan</button>
+                    <button type="button" class="map-chip" data-location="Sulawesi"
+                        data-img="./res/newsResource/Screenshot (16).png"><i class="ri-map-pin-2-line"></i> Sulawesi</button>
+                </div>
+
+                <p class="map-hint">*Klik titik lokasi di peta atau tombol wilayah di atas untuk melihat dokumentasi
+                    pelatihan</p>
             </div>
         </div>
     </section>
 
     <!-- Video Showcase Section -->
-    <section class="section video-showcase-section" style="background-color: #fff; padding: 80px 0;">
+    <section class="section video-showcase-section">
         <div class="container text-center">
             <div class="animate-on-scroll">
-                <h2 class="section-title" style="max-width: 800px; margin: 0 auto 15px;">Ini alasan program smartedu
-                    menjadi pilihan nomor satu para orang tua dalam belajar anak</h2>
-                <p class="section-subtitle"
-                    style="max-width: 800px; margin: 0 auto 40px; color: var(--gray-700); line-height: 1.7;">
-                    Rahasia kenapa banyak siswa smarteduyang berhasil menjadi siswa terbaik diberbagai daerah dan
-                    memiliki kemampuan berhitung diatas rata rata disemua jenjang pendidikan
+                <h2 class="section-title video-showcase-heading">Alasan Program SmartEdu Menjadi Pilihan No. 1 Para Orang Tua</h2>
+                <p class="section-subtitle video-showcase-sub">
+                    Rahasia mengapa banyak siswa SmartEdu berhasil menjadi siswa terbaik di berbagai daerah dan
+                    memiliki kemampuan berhitung di atas rata-rata di semua jenjang pendidikan.
                 </p>
 
-                <!-- Video Container 1 -->
-                <div class="video-container"
-                    style="max-width: 800px; margin: 0 auto 15px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0; box-shadow: var(--shadow-xl); border-radius: var(--radius-lg);">
-                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                        src="https://www.youtube.com/embed/iRmt9FIvw_A?si=1D2NUZu4Nmv8dwfC" title="YouTube video player"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                </div>
-                <h3
-                    style="font-size: 1.3rem; color: var(--gray-900); font-weight: 800; max-width: 800px; margin: 0 auto 50px; text-align: left;">
-                    Klik layar diatas untuk memutar video
-                </h3>
+                <div class="video-showcase-grid">
+                    <!-- Video Card 1 -->
+                    <div class="video-showcase-card">
+                        <div class="video-container-embed">
+                            <iframe src="https://www.youtube.com/embed/iRmt9FIvw_A?si=1D2NUZu4Nmv8dwfC"
+                                title="Testimoni dan Hasil Belajar Siswa SmartEdu" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-meta">
+                            <span class="video-card-tag"><i class="ri-play-circle-fill"></i> Video 01</span>
+                            <h3 class="video-card-title">Bukti Perubahan Cara Belajar Siswa</h3>
+                        </div>
+                    </div>
 
-                <hr style="border: 0; border-top: 2px solid var(--gray-100); max-width: 800px; margin: 50px auto;">
-
-                <!-- Video Container 2 -->
-                <div class="video-container"
-                    style="max-width: 800px; margin: 0 auto 15px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0; box-shadow: var(--shadow-xl); border-radius: var(--radius-lg);">
-                    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                        src="https://www.youtube.com/embed/pdQx_JLjIes?si=RvqNHxd6v5GtkT1c" title="YouTube video player"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
+                    <!-- Video Card 2 -->
+                    <div class="video-showcase-card">
+                        <div class="video-container-embed">
+                            <iframe src="https://www.youtube.com/embed/pdQx_JLjIes?si=RvqNHxd6v5GtkT1c"
+                                title="Metode Berhitung Cepat SmartEdu" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-meta">
+                            <span class="video-card-tag"><i class="ri-play-circle-fill"></i> Video 02</span>
+                            <h3 class="video-card-title">Rahasia Menguasai Matematika dengan Cepat</h3>
+                        </div>
+                    </div>
                 </div>
-                <h3
-                    style="font-size: 1.3rem; color: var(--gray-900); font-weight: 800; max-width: 800px; margin: 0 auto 40px; text-align: left;">
-                    Klik layar diatas untuk memutar video
-                </h3>
 
                 <!-- YouTube Channel Button -->
-                <div style="margin-top: 40px;">
+                <div class="video-showcase-cta">
                     <a href="https://www.youtube.com/channel/UCjDw6ndA9joTXeENosOe-gA" target="_blank"
-                        class="btn btn-primary"
-                        style="background-color: #333; color: white; border: none; padding: 15px 40px; font-weight: 700; text-transform: uppercase; font-size: 1.1rem; border-radius: var(--radius-sm);">
-                        SMARTEDU YOUTUBE CHANEL
+                        rel="noopener noreferrer" class="btn btn-youtube btn-lg">
+                        <i class="ri-youtube-fill"></i> Channel YouTube SmartEdu
                     </a>
-                    <p style="font-style: italic; color: var(--gray-600); margin-top: 15px; font-size: 0.95rem;">
-                        Jangan lupa subscribe, like videonya dan share ke teman teman kamu
+                    <p class="video-cta-note">
+                        Jangan lupa subscribe, like videonya, dan bagikan ke teman-teman kamu.
                     </p>
                 </div>
             </div>
@@ -482,9 +544,14 @@
                         secara global.</p>
 
                     <div class="founder-social">
-                        <a href="#" class="founder-social-icon"><i class="ri-linkedin-fill"></i></a>
-                        <a href="#" class="founder-social-icon"><i class="ri-twitter-fill"></i></a>
-                        <a href="#" class="founder-social-icon"><i class="ri-mail-fill"></i></a>
+                        <a href="https://www.youtube.com/channel/UCjDw6ndA9joTXeENosOe-gA" target="_blank"
+                            rel="noopener noreferrer" class="founder-social-icon" aria-label="YouTube SmartEdu"><i
+                                class="ri-youtube-fill"></i></a>
+                        <a href="https://wa.me/6281572199592" target="_blank" rel="noopener noreferrer"
+                            class="founder-social-icon" aria-label="WhatsApp SmartEdu"><i
+                                class="ri-whatsapp-line"></i></a>
+                        <a href="info.html" class="founder-social-icon" aria-label="Profil Lengkap Dr. Hendrik"><i
+                                class="ri-user-star-line"></i></a>
                     </div>
                 </div>
             </div>
@@ -511,46 +578,96 @@
             <p class="section-subtitle animate-on-scroll">Hasil dan progres nyata yang dialami pelajar secara langsung
                 dari metode SmartEdu.</p>
 
-            <div class="grid grid-cols-1 grid-cols-md-3" id="testimonials-container">
+            <div class="testimonials-grid" id="testimonials-container">
                 <!-- Testimoni akan diisi oleh JavaScript -->
             </div>
         </div>
     </section>
 
-    <div class="trainer-closing">
-        <a href="https://wa.me/6281572199592" class="btn btn-primary" style="margin-top: 20px;">
-            <i class="ri-whatsapp-line"></i> Hubungi via WhatsApp
-        </a>
-    </div>
+    <!-- Closing CTA Section -->
+    <section class="section closing-cta-section">
+        <div class="container">
+            <div class="closing-cta-card animate-on-scroll">
+                <span class="closing-cta-badge">
+                    <i class="ri-sparkling-line"></i> Konsultasi Gratis &amp; Kelas Trial
+                </span>
+                <h2 class="closing-cta-title">Siap Mengubah Cara Belajar Buah Hati Anda?</h2>
+                <p class="closing-cta-subtitle">
+                    Konsultasikan kendala belajar anak secara gratis bersama tim SmartEdu Dr. Hendrik dan buktikan
+                    perubahan kemampuan belajar hanya dalam 1 jam.
+                </p>
+                <div class="closing-cta-actions">
+                    <a href="https://wa.me/6281572199592?text=Halo%20SmartEdu%2C%20saya%20ingin%20konsultasi%20gratis%20program%20belajar%20anak."
+                        target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+                        <i class="ri-whatsapp-line"></i> Konsultasi via WhatsApp
+                    </a>
+                    <a href="product.html" class="btn btn-outline-light btn-lg">
+                        Lihat Semua Produk <i class="ri-arrow-right-line"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
-    <footer>
+    <footer id="contact">
         <div class="container">
             <div class="footer-grid">
                 <div>
                     <span class="footer-logo">Smart Edu</span>
-                    <p class="footer-description">Memajukan cara berpikir rasional pelajar di Indonesia.</p>
+                    <p class="footer-description">Memajukan cara berpikir rasional dan potensi belajar pelajar di
+                        Indonesia bersama metode Dr. Hendrik.</p>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/channel/UCjDw6ndA9joTXeENosOe-gA" target="_blank"
+                            rel="noopener noreferrer" class="social-icon" aria-label="YouTube SmartEdu">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                        <a href="https://wa.me/6281572199592" target="_blank" rel="noopener noreferrer"
+                            class="social-icon" aria-label="WhatsApp SmartEdu">
+                            <i class="ri-whatsapp-line"></i>
+                        </a>
+                    </div>
                 </div>
                 <div>
-                    <h3 class="footer-heading">Shortcut</h3>
+                    <h3 class="footer-heading">Navigasi</h3>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="info.html">Info</a></li>
                         <li><a href="product.html">Product</a></li>
+                        <li><a href="kelas.html">Kelas</a></li>
                         <li><a href="Gate.html">Gate</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-heading">Contact Us</h3>
-                    <!-- <p style="color: var(--gray-300); font-size: 0.9rem;">Jl. Cicalengka Raya No. 69, Bandung</p> -->
-                    <li class="footer-contact-item">
-                        <div class="footer-contact-icon"><i class="ri-phone-line"></i></div>
-                        <span class="footer-contact-text">0815 7219 9592</span>
-                    </li>
+                    <h3 class="footer-heading">Program Unggulan</h3>
+                    <ul class="footer-links">
+                        <li><a href="product.html">Matematika &amp; Berhitung Cepat</a></li>
+                        <li><a href="product.html">Mastery Bahasa Inggris</a></li>
+                        <li><a href="product.html">Optimalisasi Memori</a></li>
+                        <li><a href="kelas.html">Video Pembelajaran</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-heading">Hubungi Kami</h3>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="ri-whatsapp-line"></i></div>
+                            <a href="https://wa.me/6281572199592" target="_blank" rel="noopener noreferrer"
+                                class="footer-contact-text footer-contact-link">0815 7219 9592 (WhatsApp)</a>
+                        </li>
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="ri-map-pin-line"></i></div>
+                            <span class="footer-contact-text">Bandung &amp; Pelatihan Seluruh Indonesia</span>
+                        </li>
+                        <li class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="ri-time-line"></i></div>
+                            <span class="footer-contact-text">Senin – Sabtu, 08.00 – 17.00 WIB</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 Smart Edu. All rights reserved.</p>
+                <p>© 2026 Smart Edu Dr. Hendrik. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -565,7 +682,7 @@
                 <img src="./res/SEA.jpg" alt="Smart Edu Logo">
                 <span>Smart Edu</span>
             </a>
-            <button class="close-menu" id="close-menu">
+            <button type="button" class="close-menu" id="close-menu" aria-label="Tutup menu navigasi">
                 <i class="ri-close-line"></i>
             </button>
         </div>
@@ -580,8 +697,9 @@
         </nav>
 
         <div class="mobile-buttons">
-            <button class="btn btn-primary">Log In</button>
-            <button class="btn btn-secondary">Daftar</button>
+            <button type="button" class="btn btn-primary" data-action="login-modal">Log In</button>
+            <a href="https://wa.me/6281572199592?text=Halo%20SmartEdu%2C%20saya%20ingin%20mendaftar%20program%20belajar."
+                target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Daftar</a>
         </div>
     </div>
 
@@ -590,11 +708,18 @@
         <i class="ri-arrow-up-line"></i>
     </button>
 
-    <!-- Lightbox for Testimonials -->
-    <div id="image-lightbox" class="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
+    <!-- Lightbox for Testimonials, News & Map -->
+    <div id="image-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+        <button type="button" class="lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Gambar sebelumnya">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <img class="lightbox-content" id="lightbox-img" alt="Pratinjau Dokumentasi SmartEdu">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Gambar berikutnya">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
         <div id="lightbox-caption"></div>
+        <div id="lightbox-counter" class="lightbox-counter"></div>
     </div>
 </body>
 
